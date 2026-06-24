@@ -1,0 +1,87 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.1.2 Chrome/138.0.7204.243 Electron/37.4.0 Safari/537.36" version="28.1.2">
+  <diagram name="Page-1" id="h-w1F6pmcTccyBvT3B-5">
+    <mxGraphModel dx="791" dy="470" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="yAUAMgQGH8GsU3lPfOhz-5" value="&amp;nbsp; &amp;nbsp;Яндекс Облако" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;labelPosition=right;verticalLabelPosition=top;align=left;verticalAlign=bottom;" vertex="1" parent="1">
+          <mxGeometry x="140" y="280" width="570" height="460" as="geometry" />
+        </mxCell>
+        <mxCell id="yAUAMgQGH8GsU3lPfOhz-29" value="VM" style="rounded=0;whiteSpace=wrap;html=1;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;dashed=1;dashPattern=8 8;" vertex="1" parent="1">
+          <mxGeometry x="320" y="520" width="230" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="yAUAMgQGH8GsU3lPfOhz-1" value="On-Prem система" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;labelPosition=right;verticalLabelPosition=top;align=left;verticalAlign=bottom;" vertex="1" parent="1">
+          <mxGeometry x="140" y="80" width="570" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="yAUAMgQGH8GsU3lPfOhz-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="yAUAMgQGH8GsU3lPfOhz-2" target="yAUAMgQGH8GsU3lPfOhz-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="yAUAMgQGH8GsU3lPfOhz-11" value="ETL / Scripts перенос данных" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="yAUAMgQGH8GsU3lPfOhz-10">
+          <mxGeometry x="-0.0342" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yAUAMgQGH8GsU3lPfOhz-2" value="DWH&lt;br&gt;SQL server 2008" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d80073;fontColor=#ffffff;strokeColor=#A50040;" vertex="1" parent="1">
+          <mxGeometry x="180" y="110" width="140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="yAUAMgQGH8GsU3lPfOhz-25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="yAUAMgQGH8GsU3lPfOhz-3" target="yAUAMgQGH8GsU3lPfOhz-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="yAUAMgQGH8GsU3lPfOhz-3" value="Apache Camel" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#647687;fontColor=#ffffff;strokeColor=#314354;" vertex="1" parent="1">
+          <mxGeometry x="360" y="110" width="140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="yAUAMgQGH8GsU3lPfOhz-26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="yAUAMgQGH8GsU3lPfOhz-4" target="yAUAMgQGH8GsU3lPfOhz-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="yAUAMgQGH8GsU3lPfOhz-4" value="Сервисы" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#a20025;fontColor=#ffffff;strokeColor=#6F0000;" vertex="1" parent="1">
+          <mxGeometry x="540" y="110" width="140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="yAUAMgQGH8GsU3lPfOhz-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="yAUAMgQGH8GsU3lPfOhz-6" target="yAUAMgQGH8GsU3lPfOhz-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="yAUAMgQGH8GsU3lPfOhz-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="yAUAMgQGH8GsU3lPfOhz-6" target="yAUAMgQGH8GsU3lPfOhz-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="yAUAMgQGH8GsU3lPfOhz-15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="yAUAMgQGH8GsU3lPfOhz-6" target="yAUAMgQGH8GsU3lPfOhz-9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="yAUAMgQGH8GsU3lPfOhz-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="yAUAMgQGH8GsU3lPfOhz-6" target="yAUAMgQGH8GsU3lPfOhz-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="yAUAMgQGH8GsU3lPfOhz-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="yAUAMgQGH8GsU3lPfOhz-6" target="yAUAMgQGH8GsU3lPfOhz-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="yAUAMgQGH8GsU3lPfOhz-6" value="Managed MSSQL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#008a00;fontColor=#ffffff;strokeColor=#005700;" vertex="1" parent="1">
+          <mxGeometry x="355" y="300" width="140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="yAUAMgQGH8GsU3lPfOhz-20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="yAUAMgQGH8GsU3lPfOhz-7" target="yAUAMgQGH8GsU3lPfOhz-18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="yAUAMgQGH8GsU3lPfOhz-7" value="Managed Postgres" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1ba1e2;fontColor=#ffffff;strokeColor=#006EAF;" vertex="1" parent="1">
+          <mxGeometry x="170" y="430" width="140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="yAUAMgQGH8GsU3lPfOhz-21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="yAUAMgQGH8GsU3lPfOhz-8" target="yAUAMgQGH8GsU3lPfOhz-18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="yAUAMgQGH8GsU3lPfOhz-8" value="Managed MongoDb" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1ba1e2;fontColor=#ffffff;strokeColor=#006EAF;" vertex="1" parent="1">
+          <mxGeometry x="360" y="430" width="140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="yAUAMgQGH8GsU3lPfOhz-24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="yAUAMgQGH8GsU3lPfOhz-9" target="yAUAMgQGH8GsU3lPfOhz-18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="yAUAMgQGH8GsU3lPfOhz-9" value="Object Storage" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1ba1e2;fontColor=#ffffff;strokeColor=#006EAF;" vertex="1" parent="1">
+          <mxGeometry x="540" y="430" width="140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="yAUAMgQGH8GsU3lPfOhz-28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="yAUAMgQGH8GsU3lPfOhz-18" target="yAUAMgQGH8GsU3lPfOhz-27">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="yAUAMgQGH8GsU3lPfOhz-18" value="Адаптер данных" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#a20025;fontColor=#ffffff;strokeColor=#6F0000;" vertex="1" parent="1">
+          <mxGeometry x="360" y="540" width="140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="yAUAMgQGH8GsU3lPfOhz-27" value="Пилотный сервис&lt;div&gt;в облаке&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#a20025;fontColor=#ffffff;strokeColor=#6F0000;" vertex="1" parent="1">
+          <mxGeometry x="360" y="640" width="140" height="70" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

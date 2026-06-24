@@ -1,0 +1,92 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+title Целевая архитектура "Будущее 2.0" (через год) — C4 Container Diagram
+
+Person(biz_user, "Бизнес-пользователь", "Аналитик/менеджер")
+Person(operator, "Оператор клиники")
+Person(fintech_emp, "Сотрудник финтех-направления")
+
+System_Boundary(portal, "Портал самообслуживания / Витрина данных") {
+    Container(ui, "Web/UI", "Next.js/React", "Самообслуживание, конструктор отчётов")
+    Container(bff, "API Gateway / BFF", "Kong/Apigee", "Единая точка входа, ABAC")
+    Container(auth, "AuthN/AuthZ", "IAM/SSO", "Управление доступом, ABAC/RLS")
+}
+
+System_Boundary(platform, "Платформа данных (облако)") {
+    Container(lake, "Lakehouse", "Delta/Iceberg", "Хранение Bronze/Silver/Gold")
+    Container(query, "Федеративный Query-движок", "Trino/Yandex Query", "DataQuery: единая точка SQL-доступа к Gold, федерация источников")
+    Container(catalog, "Data Catalog & Lineage", "Purview/Glue", "Поиск, метаданные, lineage")
+    Container(airflow, "Оркестратор", "Airflow + dbt", "Пакетные ELT-пайплайны Bronze->Silver->Gold")
+    Container(stream, "Stream-processing", "Kafka Streams/Flink", "Потоковые трансформации, ФЛК на потоке")
+    Container(kafka, "Event Bus", "Kafka + Schema Registry", "Событийная интеграция, контракты, DLQ")
+    Container(cdc, "CDC/Ingress", "Debezium", "Аналитическая репликация из легаси DWH")
+    Container(dq, "DQ & Privacy", "Great Expectations", "Качество данных, De-ID/маскирование PII")
+    Container(mdm, "MDM/Reference", "Master Data Hub", "Золотые записи, идентификаторы")
+    Container(finops, "Observability/FinOps", "Prometheus/Grafana", "Мониторинг затрат и SLA")
+}
+
+System_Boundary(domains, "Доменные системы") {
+    Container(clinic_core, "Клинический домен", "EHR/EMR + PACS", "Операционные данные, визиты, инвентарь")
+    Container(clinic_dp, "Клиника Data Product", "dbt/Gold", "Метрики по клинике (без медкарт)")
+    Container(ai, "ИИ-сервисы", "Python + MLflow/Feature Store", "Фичи и модели, инференс")
+    Container(fin_core, "Финтех ядро", "Go/Java", "Core banking, платежи")
+    Container(fin_dp, "Финтех Data Product", "dbt/Gold", "Транзакции, выручка, риск")
+    Container(corp_dp, "Корпоративные данные", "dbt/Gold", "HR, MDM, финансы")
+}
+
+System_Boundary(bi, "BI-система") {
+    Container(bi_sem, "BI Semantic Layer", "Power BI/SSAS", "Единый слой метрик")
+    Container(bi_gateway, "BI Gateway", "DirectQuery/Import", "Доступ к витринам через Query-движок")
+}
+
+System_Boundary(legacy, "Легаси (временное)") {
+    Container(legacy_dwh, "SQL Server DWH", "MS SQL 2008 (read-only)", "Источник миграции")
+    Container(camel, "Apache Camel", "ESB (dumb pipes)", "Тонкие протокольные мосты к легаси")
+    Container(pb, "PowerBuilder UI", "Legacy UI", "Клиентский интерфейс операторов")
+}
+
+' --- Пользователи ---
+Rel(biz_user, ui, "Работа с отчётами, конструктор срезов")
+Rel(operator, pb, "Работа в клинике")
+Rel(fintech_emp, ui, "Финансовые отчёты")
+
+' --- Портал/доступ ---
+Rel(ui, bff, "REST/gRPC")
+Rel(bff, bi_sem, "Запросы к витринам")
+Rel(bff, query, "Ad-hoc SQL по Gold")
+Rel(bff, catalog, "Поиск датасетов")
+Rel(bff, auth, "Аутентификация/авторизация")
+Rel(auth, bi_sem, "ABAC/RLS")
+Rel(auth, query, "ABAC/RLS на уровне запросов")
+
+' --- BI -> данные через query-слой ---
+Rel(bi_sem, bi_gateway, "Метрики")
+Rel(bi_gateway, query, "DirectQuery/Import")
+Rel(query, lake, "Чтение Gold/Silver")
+
+' --- Платформа данных ---
+Rel(airflow, lake, "Пайплайны Bronze->Silver->Gold")
+Rel(stream, lake, "Потоковые трансформации в Bronze/Silver")
+Rel(kafka, stream, "События на обработку")
+Rel(cdc, lake, "Загрузка CDC из DWH")
+Rel(dq, lake, "Контроль качества и De-ID до Gold")
+Rel(mdm, lake, "Справочники/ключи")
+Rel(catalog, lake, "Метаданные/lineage")
+Rel(finops, lake, "Метрики джобов/запросов")
+
+' --- Домены (event-first) ---
+Rel(clinic_core, kafka, "ClinicalEvents")
+Rel(clinic_dp, lake, "Формирование Gold")
+Rel(ai, lake, "Только De-ID данные/фичи", "De-ID only")
+Rel(fin_core, kafka, "FinanceEvents")
+Rel(fin_dp, lake, "Формирование Gold")
+Rel(corp_dp, lake, "Формирование Gold")
+
+' --- Легаси и судьба ESB ---
+Rel(legacy_dwh, cdc, "CDC из SQL Server (аналитика)")
+Rel(camel, legacy_dwh, "Операционный доступ к легаси")
+Rel(camel, kafka, "Публикация/подписка событий (мосты)")
+Rel(pb, legacy_dwh, "Чтение медицинских данных")
+
+@enduml
